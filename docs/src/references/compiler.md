@@ -12,7 +12,8 @@ For players and people who make games:
 - [The console](../console.md)
 - [Make a game](../guides/starling-16-first-game.md)
 - [The language](../guides/starling-16-lua.md)
-- [The hardware, its memory map, and games in C](../guides/starling-16-machine.md)
+- [The hardware and its memory map](../specification.md)
+- [Games in C](../guides/c.md)
 
 This page is about the code.
 

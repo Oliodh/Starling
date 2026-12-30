@@ -2,7 +2,7 @@
 title: "Programs"
 description: "Programs for the Starling-16, ready to open in Hemulator."
 has_children: true
-nav_order: 4
+nav_order: 6
 ---
 
 # Programs

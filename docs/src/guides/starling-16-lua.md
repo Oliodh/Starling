@@ -2,7 +2,7 @@
 title: "Language reference"
 description: "The language of Starling-16 games: all functions, with examples."
 parent: "Make games"
-nav_order: 3
+nav_order: 4
 ---
 
 # Starling-16 Lua
@@ -220,6 +220,8 @@ bbbbbbbbbbbbbbbb
 aaaa
 aaaa
 ```
+
+A map stays on the screen until another one is shown. To hide it, use `loadmap` with an empty map and call `map`.
 
 `@tile` says which picture a letter of the map is. `.` is empty. Any letter will do, also one such as `Ö` or `→`. Behind the picture there can be its row of colors in the map: `@tile # 1 3`. A row cannot begin with `--` or `@`.
 

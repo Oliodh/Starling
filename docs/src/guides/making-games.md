@@ -1,12 +1,12 @@
 ---
-title: "Making games"
-description: "An overview of making games for the Starling-16, with tested recipes and common pitfalls."
+title: "Recipes and pitfalls"
+description: "Tested recipes for Starling-16 games, common pitfalls, and what to do when a game is slow."
 parent: "Make games"
-nav_order: 1
+nav_order: 3
 ---
-# Making games for the Starling-16
+# Recipes and Pitfalls
 
-A short overview with recipes and the pitfalls we ran into. The full references are the [language](starling-16-lua.md) and the [hardware](starling-16-machine.md). New to this? Do the [step-by-step guide](starling-16-first-game.md) first.
+A short overview with recipes and the pitfalls we ran into. The full references are the [language](starling-16-lua.md) and the [hardware](../specification.md). New to this? Do [your first game](starling-16-first-game.md) and [a complete game](complete-game.md) first.
 
 ## Quick start
 
@@ -56,7 +56,7 @@ end
 
 After the program come the parts: `@sprite`, `@palette`, `@image`, `@tile`, `@map`, `@tune` and `@wave`.
 
-**The most important rule:** drawings (`print`, `rectfill`, `line`, `image`) stay until something covers them, so draw them only when they change. Sprites and the map do not stay, so show them in every `draw`.
+**The most important rule:** drawings (`print`, `rectfill`, `line`, `image`) stay until something covers them, so draw them only when they change. Sprites do not stay, so show them in every `draw`. Call `map` there too, since that is what scrolls it.
 
 ## Recipes
 
@@ -223,6 +223,7 @@ G4 B4 D5 B4 C5 - - .
 
 - **A changing number needs a background color**: `print(score, 8, 8, 7, 1, 1)`. Otherwise the old digits stay visible.
 - **There are no bit operations** for games. Use `// 2`, `* 2` and `% 2`: powers of two are fast. For AND, OR and XOR, make a table, as in [`chip8/src/emulator.s16`](https://github.com/Oliodh/Starling/blob/main/chip8/src/emulator.s16).
+- **The map stays when `map` is not called.** To hide it, on a title screen for example, use `loadmap` with an empty map and show that one.
 - **`frame()` counts updates**, not frames of the screen. If a game is too slow, it does not show that.
 - **A program cannot read files.** Data can be put in a `@map` and read with `mget`. That is how the CHIP-8 games are stored.
 - **A variable keeps its type.** A number cannot become a text later.
@@ -259,6 +260,7 @@ Rename `game.rom` to `game.s16` and open it in Hemulator.
 | --- | --- |
 | [`examples/hello.s16`](https://github.com/Oliodh/Starling/blob/main/examples/hello.s16) | The smallest game |
 | [`examples/stars.s16`](https://github.com/Oliodh/Starling/blob/main/examples/stars.s16) | Points, time and music |
+| [`examples/platform.s16`](https://github.com/Oliodh/Starling/blob/main/examples/platform.s16) | The platform game of [the guide](complete-game.md) |
 | [`examples/built-in/bricks.s16`](https://github.com/Oliodh/Starling/blob/main/examples/built-in/bricks.s16) | A short complete game |
 | [`examples/built-in/blaster.s16`](https://github.com/Oliodh/Starling/blob/main/examples/built-in/blaster.s16) | A shooter |
 | [`examples/built-in/jump.s16`](https://github.com/Oliodh/Starling/blob/main/examples/built-in/jump.s16) | A platform game |
