@@ -1,0 +1,443 @@
+-- title: Moss Cave
+-- Left and right: walk   A: jump (hold it to jump higher)
+-- Take every gem, and the door opens. Jump on the bugs, and stay off the spikes.
+
+local TITLE, PLAYING, OVER = 1, 2, 3
+-- Pictures in the map
+local WALL, GEM, SPIKES, DOOR = 1, 2, 3, 4
+-- Pictures of sprites. In the map they say where somebody starts.
+local HERO, BUG = 5, 8
+local WIDE, HIGH = 40, 14
+local LEVELS = 2
+
+local state = TITLE
+local level, lives, score, best = 1, 3, 0, 0
+local x, y, fall = 0, 0, 0
+local start_x, start_y = 0, 0
+local on_ground, looks_left, walks = false, false, false
+local gems = 0
+local bugs = {}
+
+function init()
+  best = load(0) or 0
+  show_title()
+end
+
+-- Screens
+
+function show_title()
+  state = TITLE
+  loadmap("empty")
+  cls(1)
+  print("MOSS CAVE", 56, 56, 11, 2)
+  print("Best: " .. best, 96, 96, 6)
+  print("Press Start", 84, 136, 7)
+  music(0, theme, 10, "triangle", 0.5)
+end
+
+function show_over(text)
+  state = OVER
+  stop()
+  if score > best then
+    best = score
+    save(0, best)
+  end
+  loadmap("empty")
+  cls(1)
+  print(text, 56, 72, 10, 2)
+  print("Score: " .. score, 88, 112, 7)
+  print("Press Start", 84, 136, 6)
+end
+
+function show_status()
+  print("Gems " .. gems .. "  Lives " .. lives .. "  Score " .. score .. " ", 8, 8, 7, 1, 1)
+end
+
+-- Levels
+
+function start_level()
+  if level == 1 then
+    loadmap("cave")
+  else
+    loadmap("deep")
+  end
+  gems = 0
+  bugs = {}
+  for ty = 0, HIGH - 1 do
+    for tx = 0, WIDE - 1 do
+      local what = mget(tx, ty)
+      if what == GEM then
+        gems += 1
+      elseif what == HERO then
+        start_x, start_y = tx * 16, ty * 16
+        mset(tx, ty, 0)
+      elseif what == BUG then
+        add(bugs, {x = tx * 16, y = ty * 16, step = 0.5})
+        mset(tx, ty, 0)
+      end
+    end
+  end
+  place_hero()
+  state = PLAYING
+  cls(1)
+  show_status()
+end
+
+function place_hero()
+  x, y, fall = start_x, start_y, 0
+end
+
+function lose_life()
+  sfx("die")
+  lives -= 1
+  if lives == 0 then
+    show_over("GAME OVER")
+  else
+    place_hero()
+    show_status()
+  end
+end
+
+-- Walls
+
+function is_wall(px, py)
+  return mget(px // 16, py // 16) == WALL
+end
+
+function is_free(px, py)
+  return not (is_wall(px + 3, py) or is_wall(px + 12, py)
+    or is_wall(px + 3, py + 15) or is_wall(px + 12, py + 15))
+end
+
+-- The hero
+
+function walk()
+  local step = 0
+  if btn("left") then step = -1.5 end
+  if btn("right") then step = 1.5 end
+  walks = step ~= 0
+  if walks then looks_left = step < 0 end
+  if is_free(x + step, y) then x += step end
+end
+
+function jump_and_fall()
+  if on_ground and btnp("a") then
+    fall = -4.5
+    sfx("jump")
+  end
+  -- Let go of the button early for a small jump.
+  if fall < -2 and not btn("a") then fall = -2 end
+
+  fall = min(fall + 0.25, 5)
+  on_ground = false
+  if is_free(x, y + fall) then
+    y += fall
+  elseif fall > 0 then
+    y = (y + fall + 15) // 16 * 16 - 16
+    fall = 0
+    on_ground = true
+  else
+    y = (y + fall) // 16 * 16 + 16
+    fall = 0
+  end
+end
+
+function touch_map()
+  local tx, ty = (x + 8) // 16, (y + 8) // 16
+  local what = mget(tx, ty)
+  if what == GEM then
+    mset(tx, ty, 0)
+    gems -= 1
+    score += 10
+    sfx("coin")
+    show_status()
+  elseif what == SPIKES then
+    lose_life()
+  elseif what == DOOR and gems == 0 then
+    sfx("powerup")
+    level += 1
+    if level > LEVELS then
+      show_over("YOU WON!")
+    else
+      start_level()
+    end
+  end
+end
+
+-- The bugs
+
+function move_bugs()
+  for i = #bugs, 1, -1 do
+    local bug = bugs[i]
+    local front = bug.x + 8 + sgn(bug.step) * 8
+    if is_wall(front, bug.y + 8) or not is_wall(front, bug.y + 17) then
+      bug.step = -bug.step
+    end
+    bug.x += bug.step
+
+    if hit(x + 3, y, 10, 16, bug.x + 2, bug.y + 6, 12, 10) then
+      if fall > 0 and y < bug.y - 4 then
+        remove(bugs, i)
+        fall = -3
+        score += 20
+        sfx("bounce")
+        show_status()
+      else
+        lose_life()
+        return
+      end
+    end
+  end
+end
+
+-- Every frame
+
+function update()
+  if state == TITLE then
+    if btnp("start") then
+      level, lives, score = 1, 3, 0
+      start_level()
+    end
+  elseif state == OVER then
+    if btnp("start") then show_title() end
+  else
+    walk()
+    jump_and_fall()
+    move_bugs()
+    if state == PLAYING then touch_map() end
+  end
+end
+
+function draw()
+  if state ~= PLAYING then
+    -- The map stays until another one is shown, so show the empty one.
+    camera()
+    map()
+    return
+  end
+  camera(mid(0, flr(x) - 120, WIDE * 16 - 256), 0)
+  map()
+  for _, bug in ipairs(bugs) do
+    spr(BUG + frame() // 8 % 2, bug.x, bug.y, bug.step < 0)
+  end
+  local picture = HERO
+  if not on_ground then
+    picture = HERO + 2
+  elseif walks then
+    picture = HERO + frame() // 6 % 2
+  end
+  spr(picture, x, y, looks_left)
+end
+
+@tile # 1
+@tile * 2
+@tile ^ 3
+@tile D 4
+@tile H 5
+@tile B 8
+
+@map cave
+########################################
+#......................................#
+#......................................#
+#......................................#
+#.................*....................#
+#...............####...................#
+#...........*.........*................#
+#..........####......###...............#
+#.....*..............................*.#
+#....###........###................###.#
+#...........B...................*......#
+#........######................####....#
+#.H...*.............^....B....^......D.#
+########################################
+
+@map deep
+########################################
+#......................................#
+#......................................#
+#......................................#
+#*.............................*.......#
+###...........................###......#
+#....*.........*....................*..#
+#...###.......###.........###.....####.#
+#.........B..........*.B...............#
+#.......#####.....#######..............#
+#....*........................*........#
+#...###.....................####.......#
+#.H......^^......B.......^.......^...D.#
+########################################
+
+@map empty
+.
+
+@tune theme
+E4 G4 B4 G4 A4 - G4 E4 D4 E4 G4 E4 B3 - . .
+E4 G4 B4 D5 C5 - B4 G4 A4 B4 G4 D4 E4 - . .
+
+@palette
+3 245B36
+4 6D4924
+11 49B649
+
+@sprite 1
+bb3bbbb3bbbbb3bb
+3bbb3bbbb3bbbbb3
+4343434434344343
+4444444444444444
+4445544444444444
+4444444444455444
+4444444444444444
+4444444444444444
+4455444444444444
+4444444455444444
+4444444444444444
+4444444444444444
+4444554444444544
+4444444444444444
+4444444444444444
+5454545454545454
+
+@sprite 2
+................
+................
+................
+......cccc......
+.....c77ccc.....
+....c7cccccc....
+...cccccccccc...
+...1cccccccc1...
+....1cccccc1....
+.....1cccc1.....
+......1cc1......
+.......11.......
+................
+................
+................
+................
+
+@sprite 3
+................
+................
+................
+................
+................
+................
+................
+................
+...7.......7....
+...7.......7....
+..767.....767...
+..767..7..767...
+.76667767766677.
+.766677677666677
+7666667666666667
+6666666666666666
+
+@sprite 4
+....99999999....
+..999999999999..
+.99444444444499.
+.94444444444449.
+9944444444444499
+9444444444444449
+9444444444444449
+9444444444444449
+94444444444aa449
+94444444444aa449
+9444444444444449
+9444444444444449
+9444444444444449
+9444444444444449
+9444444444444449
+9999999999999999
+
+@sprite 5
+.....888888.....
+....88888888....
+...8888888888...
+....ffffffff....
+....ff7ff7ff....
+....ff1ff1ff....
+....ffffffff....
+.....ffffff.....
+....cccccccc....
+...cccccccccc...
+...fcccccccc....
+....ccccccccf...
+....dddddddd....
+....ddd..ddd....
+....ddd..ddd....
+....444..444....
+
+@sprite 6
+.....888888.....
+....88888888....
+...8888888888...
+....ffffffff....
+....ff7ff7ff....
+....ff1ff1ff....
+....ffffffff....
+.....ffffff.....
+....cccccccc....
+...cccccccccc...
+....ccccccccf...
+...fcccccccc....
+....dddddddd....
+...ddd....ddd...
+..ddd......ddd..
+..44........444.
+
+@sprite 7
+.....888888.....
+....88888888....
+...8888888888...
+....ffffffff....
+....ff7ff7ff....
+....ff1ff1ff....
+....ffffffff....
+..f..ffffff..f..
+..cccccccccccc..
+....cccccccc....
+....cccccccc....
+....cccccccc....
+....dddddddd....
+...ddddddddd....
+..444....ddd....
+.........444....
+
+@sprite 8
+................
+................
+................
+................
+................
+................
+................
+.....eeee.......
+...eeeeeeee.....
+..ee2eee2eee....
+..eeeeeeeeee7...
+.eee2eee2ee717..
+.eeeeeeeeeee7e..
+..eeeeeeeeeee...
+..2..2..2..2....
+.2..2..2..2.....
+
+@sprite 9
+................
+................
+................
+................
+................
+................
+................
+................
+.....eeee.......
+...eeeeeeee.....
+..ee2eee2eee7...
+..eeeeeeeee717..
+.eee2eee2eee7e..
+.eeeeeeeeeeee...
+...2..2..2..2...
+....2..2..2..2..

@@ -1,12 +1,14 @@
 ---
 title: "Games"
 description: "Four games for the Starling-16: a platform game, a motorcycle game, a space shooter and a brick breaker. Free to download, with source."
-nav_order: 3
+parent: "Use the console"
+nav_order: 1
+aliases: [/games/]
 ---
 
 # Games
 
-Download a game for the [Starling-16](../console.md) and open it in Hemulator with **Ctrl+O**, or drop it on the window. Night Torque saves your best times. The file is the source as well, so you can change it in a text editor.
+Download a game and open it in Hemulator with **Ctrl+O**, or drop it on the window. [Use the console](../index.md) has more on that, and the keys. Night Torque saves your best times. The file is the source as well, so you can change it in a text editor.
 
 > The games here need a version of [Hemulator](https://hemulator.56k.guru) that is newer than 0.0.51.
 
@@ -70,4 +72,4 @@ Break every brick. Where the ball hits the paddle sets where it goes.
 
 ## Make Your Own
 
-Start with [your first game](../guides/starling-16-first-game.md). [Making games](../guides/making-games.md) shows what to look at in each of these.
+Start with [your first game](../../make/first-game.md). [Make games](../../make/index.md#learn-from-finished-games) shows what to look at in each of these.

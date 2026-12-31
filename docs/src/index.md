@@ -11,18 +11,23 @@ nav_order: 1
 
 # Starling
 
-Games, emulators and documentation for the [Starling-16](console.md): a 16-bit console that never existed, made up for [Hemulator](https://hemulator.56k.guru) from real chips.
+The home of the [Starling-16](console.md): a 16-bit console that never existed, made up for [Hemulator](https://hemulator.56k.guru) from real chips.
 
 ![Three games for the console: a platform game, a space shooter and a motorcycle game](/img/games.png)
 
-**[Play the games](games/index.md)** | **[Make a game](guides/making-games.md)** | **[Get programs](programs/index.md)** | **[Language reference](guides/starling-16-lua.md)** | **[Hardware](guides/starling-16-machine.md)**
+| | |
+| --- | --- |
+| **[The console](console.md)** | What it is, and what it can do |
+| **[Use the console](use/index.md)** | Start it in Hemulator, with [games](use/games/index.md) and [programs](use/programs/index.md) to download |
+| **[Make games](make/index.md)** | From your [first game](make/first-game.md) to a [complete one](make/complete-game.md), and the [language reference](make/lua.md) |
+| **[Hardware reference](hardware/index.md)** | The [specification](hardware/specification.md), the chips, and how one [could be built](hardware/building.md) |
 
 ## Programs
 
 | | |
 | --- | --- |
 | ![MS-DOS on the Starling-16](/img/pc-dos.png) | ![The chicken game in the CHIP-8 emulator](/img/chip8-chicken.png) |
-| **[A PC with an 8088](programs/8088-pc.md)** that runs MS-DOS 2.0 | **[A CHIP-8 emulator](programs/chip-8.md)** with a chicken game |
+| **[A PC with an 8088](use/programs/8088-pc.md)** that runs MS-DOS 2.0 | **[A CHIP-8 emulator](use/programs/chip-8.md)** with a chicken game |
 
 ## Make Your Own
 
@@ -52,12 +57,4 @@ aa1111aa
 ..aaaa..
 ```
 
-Start with [your first game](guides/starling-16-first-game.md), or copy the [template](https://github.com/Oliodh/Starling/blob/main/template/game.s16).
-
-## The Console in Short
-
-- 68000 processor at 10.74 MHz with 256 KB of RAM
-- 256 x 224 dots and 512 colors, 60 frames a second
-- 128 sprites, a map that scrolls, and drawings with depth
-- Six voices
-- Games in Lua or C
+Start with [your first game](make/first-game.md), or copy the [template](https://github.com/Oliodh/Starling/blob/main/template/game.s16).

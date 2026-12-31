@@ -1,62 +1,14 @@
 ---
-title: "Making games"
-description: "An overview of making games for the Starling-16, with tested recipes and common pitfalls."
+title: "Recipes and pitfalls"
+description: "Tested pieces of code to copy for Starling-16 games, common pitfalls, and what to do if a game is slow."
 parent: "Make games"
-nav_order: 1
+nav_order: 3
+aliases: [/guides/making-games/]
 ---
-# Making games for the Starling-16
 
-A short overview with recipes and the pitfalls we ran into. The full references are the [language](starling-16-lua.md) and the [hardware](starling-16-machine.md). New to this? Do the [step-by-step guide](starling-16-first-game.md) first.
+# Recipes and Pitfalls
 
-## Quick start
-
-1. Copy [`template/game.s16`](https://github.com/Oliodh/Starling/blob/main/template/game.s16) and give it a name.
-2. Open it in Hemulator with Ctrl+O, or drop it on the window.
-3. Change something, save, and open it again. Mistakes are shown on the screen with their line.
-
-No other tools are needed. To make a ROM: `starling build game.s16 game.rom`.
-
-## The machine at a glance
-
-| | |
-| --- | --- |
-| Screen | 256 x 224 dots, 60 frames a second |
-| Colors | 16 rows of 16, out of 512. Color 0 is see-through |
-| Sprites | 16 x 16 up to 32 x 64 dots, 128 on the screen, about 16 beside each other |
-| Pictures | 219 of 16 x 16 dots |
-| Map | Up to 128 x 64 pictures, scrolls in all directions |
-| Sound | 6 voices. Only voices 4 and 5 have noise |
-| Processor | 68000 at 10.74 MHz, about 179,000 clocks a frame |
-| Memory | 256 KB of RAM. A Lua game has 192 KB for program, pictures and images |
-| Saves | 1024 numbers |
-| Pads | 2, with the buttons of the SNES pad |
-
-## What a file looks like
-
-```lua
--- title: Skeleton
-x = 0
-
-function init()    -- once, at the start
-  cls(1)
-end
-
-function update()  -- 60 times a second: buttons and rules
-  if btn("right") then x += 1 end
-end
-
-function draw()    -- after every update: sprites and map
-  spr(1, x, 100)
-end
-
-@sprite 1
-88
-88
-```
-
-After the program come the parts: `@sprite`, `@palette`, `@image`, `@tile`, `@map`, `@tune` and `@wave`.
-
-**The most important rule:** drawings (`print`, `rectfill`, `line`, `image`) stay until something covers them, so draw them only when they change. Sprites and the map do not stay, so show them in every `draw`.
+Small pieces to copy, and what often goes wrong. Each recipe is a whole program that you can run. New to this? Do [your first game](first-game.md) and [a complete game](complete-game.md) first.
 
 ## Recipes
 
@@ -223,6 +175,7 @@ G4 B4 D5 B4 C5 - - .
 
 - **A changing number needs a background color**: `print(score, 8, 8, 7, 1, 1)`. Otherwise the old digits stay visible.
 - **There are no bit operations** for games. Use `// 2`, `* 2` and `% 2`: powers of two are fast. For AND, OR and XOR, make a table, as in [`chip8/src/emulator.s16`](https://github.com/Oliodh/Starling/blob/main/chip8/src/emulator.s16).
+- **The map stays when `map` is not called.** To hide it, on a title screen for example, use `loadmap` with an empty map and show that one.
 - **`frame()` counts updates**, not frames of the screen. If a game is too slow, it does not show that.
 - **A program cannot read files.** Data can be put in a `@map` and read with `mget`. That is how the CHIP-8 games are stored.
 - **A variable keeps its type.** A number cannot become a text later.
@@ -236,31 +189,6 @@ G4 B4 D5 B4 C5 - - .
 - Copy global variables to `local` ones before long loops.
 - Multiply by `0.1` instead of dividing by 10.
 - Do not use `rectfill` on large parts of the screen in every frame.
-- If Lua is not enough, use C, or 68000 assembly. See [`c-kit`](https://github.com/Oliodh/Starling/blob/main/c-kit).
+- If Lua is not enough, use C, or 68000 assembly. See [Games in C](c.md).
 
-The [language reference](starling-16-lua.md#if-a-game-is-slow) has the clocks of the common operations.
-
-## Games in C
-
-[`c-kit`](https://github.com/Oliodh/Starling/blob/main/c-kit) is a complete small project. You need `make`, GCC for the 68000 and the program `starling`:
-
-```
-cd c-kit
-make CROSS=m68k-linux-gnu-
-```
-
-Rename `game.rom` to `game.s16` and open it in Hemulator.
-
-**Beware of odd addresses.** The 68000 stops when a 16-bit word is at an odd address. We saw GCC 13 join two byte writes into such a word, even with `-mstrict-align`. If you put words together from bytes, make the bytes `volatile`.
-
-## Learn from finished games
-
-| File | What to look at |
-| --- | --- |
-| [`examples/hello.s16`](https://github.com/Oliodh/Starling/blob/main/examples/hello.s16) | The smallest game |
-| [`examples/stars.s16`](https://github.com/Oliodh/Starling/blob/main/examples/stars.s16) | Points, time and music |
-| [`examples/games/bricks.s16`](https://github.com/Oliodh/Starling/blob/main/examples/games/bricks.s16) | A short complete game |
-| [`examples/games/blaster.s16`](https://github.com/Oliodh/Starling/blob/main/examples/games/blaster.s16) | A shooter |
-| [`examples/games/jump.s16`](https://github.com/Oliodh/Starling/blob/main/examples/games/jump.s16) | A platform game |
-| [`examples/games/torque.s16`](https://github.com/Oliodh/Starling/blob/main/examples/games/torque.s16) | A motorcycle game with scrolling levels |
-| [`library/`](https://github.com/Oliodh/Starling/blob/main/docs/library) | How `spr`, `print` and the others work inside |
+The [language reference](lua.md#if-a-game-is-slow) has the clocks of the common operations.

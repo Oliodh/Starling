@@ -1,6 +1,6 @@
 # PC with an 8088
 
-A PC for the Starling-16 that runs MS-DOS 2.0. [How to use it, what works and how it is made](../docs/src/programs/8088-pc.md)
+A PC for the Starling-16 that runs MS-DOS 2.0. [How to use it, what works and how it is made](../docs/src/use/programs/8088-pc.md)
 
 | Folder | |
 | --- | --- |

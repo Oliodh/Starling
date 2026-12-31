@@ -3,9 +3,11 @@ hide_title: true # every page starts with its own heading
 
 top_links:
   - title: Games
-    url: /games/
+    url: /use/games/
   - title: Programs
-    url: /programs/
+    url: /use/programs/
+  - title: Make games
+    url: /make/
   - title: GitHub
     url: https://github.com/Oliodh/Starling
 nav_links:

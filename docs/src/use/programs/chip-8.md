@@ -3,6 +3,7 @@ title: "CHIP-8 emulator"
 description: "A CHIP-8 emulator that runs inside the Starling-16, and how to add your own games."
 parent: "Programs"
 nav_order: 1
+aliases: [/programs/chip-8/]
 ---
 
 # CHIP-8 Emulator
