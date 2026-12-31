@@ -54,7 +54,7 @@ end
 88
 ```
 
-After the program come the parts: `@sprite`, `@palette`, `@image`, `@tile`, `@map`, `@tune` and `@wave`.
+After the program come the parts: `@sprite`, `@palette`, `@image`, `@layer`, `@tile`, `@map`, `@tune` and `@wave`.
 
 **The most important rule:** drawings (`print`, `rectfill`, `line`, `image`) stay until something covers them, so draw them only when they change. Sprites do not stay, so show them in every `draw`. Call `map` there too, since that is what scrolls it.
 

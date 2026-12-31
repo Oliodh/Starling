@@ -16,6 +16,6 @@ ombryt serve docs
 
 ## Where It Comes From
 
-The console, its first guides, `library`, `../examples/built-in` and `../c-kit` began in [Hexagon/hemulator](https://github.com/Hexagon/hemulator), under the MIT license: see [LICENSE](LICENSE). The guides were moved here on 30 December 2026.
+The console, its games, its first guides, `library` and `../c-kit` began in [Hexagon/hemulator](https://github.com/Hexagon/hemulator), under the MIT license: see [LICENSE](LICENSE). The guides were moved here on 30 December 2026, and the games the day after.
 
-`src/references` is about the emulated chips in Hemulator, which other consoles use too. Those pages are copies from commit `3dd9ca9` with other titles and links, and the originals may be newer. `library` and `../examples/built-in` are copies as well, for now.
+`src/references` is about the emulated chips in Hemulator, which other consoles use too. Those pages are copies from commit `3dd9ca9` with other titles and links, and the originals may be newer. `library` and `../c-kit` belong to the compiler, which is in Hemulator, so their originals are there. The kit is what `starling new` makes.

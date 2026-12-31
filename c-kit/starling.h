@@ -15,6 +15,9 @@ struct map;
 /* An image of art.s16 */
 struct image;
 
+/* A layer of art.s16 */
+struct layer;
+
 /* x * y and x / y for numbers with a point */
 fixed fixed_mul(fixed x, fixed y);
 fixed fixed_div(fixed x, fixed y);
@@ -71,6 +74,7 @@ void circ(int x, int y, int radius, int color);
 void circfill(int x, int y, int radius, int color);
 void print(const char *text, int x, int y, int color, int size, int back);
 void image(const struct image *image, int x, int y);
+void layer(const struct layer *layer, int x, int y, int row);
 int textwidth(const char *text, int size);
 void spr(int picture, int x, int y, int flipx, int flipy, int row, int width, int height);
 void map(int x, int y);

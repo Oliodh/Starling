@@ -40,7 +40,7 @@ def main():
             for number, block in enumerate(blocks(page, "lua"), 1)
             if block.startswith("-- title:")
         ]
-        files = [*(ROOT / "examples").glob("*.s16"), *(ROOT / "template").glob("*.s16")]
+        files = [*(ROOT / "examples").rglob("*.s16"), *(ROOT / "template").glob("*.s16")]
         programs += [(str(file.relative_to(ROOT)), file.read_text("utf-8")) for file in files]
         with tempfile.TemporaryDirectory() as folder:
             source, rom = Path(folder, "game.s16"), Path(folder, "game.rom")

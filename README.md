@@ -16,7 +16,7 @@ The home of the [Starling-16](docs/src/console.md), a fictional 16-bit console m
 | --- | --- |
 | [`roms/`](roms) | Finished programs, ready to open in Hemulator |
 | [`template/`](template) | A start for your own game |
-| [`examples/`](examples) | Example games, and the source of the built-in ones |
+| [`examples/`](examples) | Example games, and the [built-in ones](examples/README.md) |
 | [`docs/`](docs) | The site: guides, language reference and [hardware specification](docs/src/specification.md) |
 | [`c-kit/`](c-kit) | A project for games in C |
 | [`chip8/`](chip8) | A CHIP-8 emulator, ready to play |
